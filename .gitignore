@@ -1,0 +1,40 @@
+# Entorno virtual
+.venv/
+env/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.swo
+
+# Logs y bases de datos locales
+*.log
+instance/
+*.sqlite3
+
+# Docker
+*.env
+docker-compose.override.yml
+
+# VSCode
+.vscode/
+
+# Mac / Linux
+.DS_Store
+*.bak
+
+# Pytest / coverage
+htmlcov/
+.coverage
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+
+# IDEs
+.idea/
+*.iml

@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    image: entrega2_app:latest
+    container_name: entrega2_app
+    restart: unless-stopped
+    volumes:
+      - ./instance:/app/instance           # persistencia: sqlite u otros archivos
+      - ./static:/app/static:ro           # si tienes assets estáticos
+    environment:
+      - FLASK_ENV=production
+    networks:
+      - entrega_net
+
+  nginx:
+    image: nginx:1.25
+    container_name: entrega2_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/conf.d:/etc/nginx/conf.d:ro   # archivos de sites
+      - ./deploy/nginx/ssl:/etc/letsencrypt:ro      # certificados (se montarán luego)
+      - ./static:/app/static:ro
+    depends_on:
+      - app
+    networks:
+      - entrega_net
+
+networks:
+  entrega_net:
+    driver: bridge
